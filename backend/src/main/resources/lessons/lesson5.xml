@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lesson>
+
+    <meta>
+        <title>Lektion 5</title>
+        <ordinal>5</ordinal>
+        <description>do-while-Schleife sowie break und continue in Java</description>
+    </meta>
+
+    <section type="learning-goals">
+        <title>Lernziele</title>
+        <content format="markdown">
+-   Die Syntax und Funktionsweise der do‑while‑Schleife verstehen
+-   Wissen, wann man do‑while statt while verwendet
+-   break und continue anwenden können
+        </content>
+    </section>
+
+    <section type="content">
+        <title>do-while-Schleife</title>
+        <content format="markdown">
+- Die do‑while‑Schleife ist eine fußgesteuerte Schleife.
+- Das bedeutet: Der Schleifenrumpf wird mindestens einmal ausgeführt, weil die Bedingung erst am Ende geprüft wird.
+
+**Syntax**
+```java
+do {
+    // Anweisungen
+} while (Bedingung);
+```
+        </content>
+    </section>
+
+    <section type="content">
+        <title>Beispiel: Ratespiel</title>
+        <content format="markdown">
+Der Computer denkt sich eine Zahl zwischen 1 und 100 aus. Der Spieler rät, bis er die Zahl erraten hat. Nach jedem Versuch gibt es einen Hinweis, ob die Zahl größer oder kleiner ist.
+```java
+int zufallszahl = (int)(Math.random() * 100 + 1);
+Scanner scanner = new Scanner(System.in);
+int eingabe;
+
+do {
+    eingabe = scanner.nextInt();
+
+    if (zufallszahl == eingabe)
+        System.out.println("Volltreffer!");
+    else if (zufallszahl > eingabe)
+        System.out.println("Die gesuchte Zahl ist größer!");
+    else
+        System.out.println("Die gesuchte Zahl ist kleiner!");
+
+} while (zufallszahl != eingabe);
+```
+**Sichtbarkeit von Variablen**: Wird `eingabe` im do‑Block deklariert, ist sie außerhalb nicht sichtbar. Deshalb sollte man sie vor der Schleife deklarieren.
+        </content>
+    </section>
+
+    <section type="content">
+        <title>Wann while, wann do-while?</title>
+        <content format="markdown"><![CDATA[
+**`while` verwenden, wenn…**
+-   die Schleife vielleicht gar nicht laufen soll
+-   man vorher prüfen will, ob die Bedingung erfüllt ist
+
+-> Läuft 0‑mal oder öfter
+
+**`do‑while` verwenden, wenn…**
+-   der Code mindestens einmal ausgeführt werden muss
+-   zuerst etwas passieren soll und danach geprüft wird
+
+-> Läuft mindestens 1‑mal
+        ]]></content>
+    </section>
+
+    <section type="content">
+        <title>break</title>
+        <content format="markdown">
+Mit `break` kann man eine Schleife sofort beenden, auch wenn die Bedingung noch true wäre.
+
+Beispiel:
+```java
+do {
+    eingabe = scanner.nextInt();
+
+    if (zufallszahl == eingabe) {
+        System.out.println("Volltreffer!");
+        break; // Schleife wird verlassen
+    }
+} while (true);
+```
+        </content>
+    </section>
+
+    <section type="content">
+        <title>continue</title>
+        <content format="markdown"><![CDATA[
+Mit `continue` überspringt man den aktuellen Durchlauf einer Schleife
+
+Beispiel: Gib alle Zahlen aus von 1 bis 6, außer Zahlen die durch 2 teilbar sind.
+```java
+int j = 0;
+
+while (j < 6) {
+    j++;
+    if (j % 2 == 0) continue;
+    System.out.println(j);
+}
+```
+Ausgabe:
+1
+3
+5
+       ]]> </content>
+    </section>
+
+    <section type="content">
+        <title>Endlosschleifen</title>
+        <content format="markdown">
+Folgende Schleifen laufen unendlich, bis `break` oder ein Fehler sie beendet:
+```java
+for (;;) { 
+  //Anweisungen
+}
+
+while (true) { 
+  //Anweisungen
+}
+
+do {
+  //Anweisungen
+} while (true);
+```
+        </content>
+    </section>
+
+</lesson>

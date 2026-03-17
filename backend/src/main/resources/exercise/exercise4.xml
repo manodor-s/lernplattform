@@ -1,0 +1,287 @@
+<exercises lessonId="4">
+  <exercise>
+    <title>Quadratzahlen ausgeben</title>
+    <description>Gib die Quadratzahlen von 1 bis 10 jeweils in einer neuen Zeile aus.</description>
+    <hints>
+      <hint>
+        <text>Verwende eine for-Schleife von 1 bis 10.</text>
+      </hint>
+      <hint>
+        <text>Berechne das Quadrat mit i * i.</text>
+      </hint>
+      <hint>
+        <text>Gib das Ergebnis mit System.out.println aus.</text>
+      </hint>
+    </hints>
+    <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
+public class Testklasse {
+
+    private final ByteArrayOutputStream ausgabe = new ByteArrayOutputStream();
+    private final PrintStream originalOut = System.out;
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        System.setOut(new PrintStream(ausgabe));
+        main = new Main();
+    }
+
+    @AfterEach
+    public void restoreStreams() {
+        System.setOut(originalOut);
+    }
+
+    @Test
+    public void testQuadratMethodOutput() {
+        String erwartet = "1\n4\n9\n16\n25\n36\n49\n64\n81\n100";
+        main.quadrat();
+        String tatsaechlich = ausgabe.toString().trim();
+        System.setOut(originalOut);
+        System.out.println("==Main.java Output==========================");
+        System.out.println(tatsaechlich);
+        System.out.println("============================================");
+        assertEquals(erwartet, tatsaechlich);
+    }
+}]]></testklasse>
+    <templateklasse><![CDATA[public class Main{
+    public void quadrat(){
+        //todo
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[public class Main{
+    public void quadrat() {
+        for (int i = 1; i <= 10; i++) {
+            System.out.println(i * i);
+        }
+    }
+}]]></solutionklasse>
+  </exercise>
+  <exercise>
+    <title>Summe einer Zahlenreihe mit Schleife</title>
+    <description>In der Variable randomValue wird eine zufällige Nummer gespeichert.Berechne die Summe der Zahlen von 1 bis randomValue und gib diese aus.</description>
+    <hints>
+      <hint>
+        <text>Lege eine Variable sum an und setze sie auf 0.</text>
+      </hint>
+      <hint>
+        <text>Verwende eine for-Schleife von 1 bis randomValue und addiere jede Zahl zu sum.</text>
+      </hint>
+      <hint>
+        <text>Gib am Ende sum aus.</text>
+      </hint>
+    </hints>
+    <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
+public class Testklasse {
+
+    private final ByteArrayOutputStream ausgabe = new ByteArrayOutputStream();
+    private final PrintStream originalOut = System.out;
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        System.setOut(new PrintStream(ausgabe));
+        main = new Main();
+    }
+
+    @AfterEach
+    public void restoreStreams() {
+        System.setOut(originalOut);
+    }
+
+    @Test
+    public void testSummeMethodOutput() {
+        String erwartet = String.valueOf(main.randomValue > 0 ? (main.randomValue * (main.randomValue + 1)) / 2 : 0);
+        main.summe();
+        String tatsaechlich = ausgabe.toString().trim();
+        System.setOut(originalOut);
+        System.out.println("==Main.java Output==========================");
+        System.out.println(tatsaechlich);
+        System.out.println("============================================");
+        assertEquals(erwartet, tatsaechlich);
+    }
+}]]></testklasse>
+    <templateklasse><![CDATA[import java.util.Random;
+    public class Main{
+    int randomValue = new java.util.Random().nextInt(1000);
+    public void summe(){
+        //todo
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[import java.util.Random;
+    public class Main{
+    int randomValue = new java.util.Random().nextInt(1000);
+    public void summe() {
+        int sum = 0;
+        for (int i = 1; i <= randomValue; i++) {
+            sum += i;
+        }
+        System.out.println(sum);
+    }
+}]]></solutionklasse>
+  </exercise>
+  <exercise>
+    <title>Primzahlen zählen</title>
+    <description>In der Variable randomValue wird eine zufällige Nummer gespeichert. Zähle, wie viele Primzahlen es zwischen 1 und randomValue gibt und gib die Anzahl aus.</description>
+    <hints>
+      <hint>
+        <text>Verwende eine Schleife von 2 bis randomValue.</text>
+      </hint>
+      <hint>
+        <text>Prüfe für jede Zahl, ob sie eine Primzahl ist (siehe vorherige Primzahl-Aufgabe).</text>
+      </hint>
+      <hint>
+        <text>Erhöhe einen Zähler für jede gefundene Primzahl.</text>
+      </hint>
+    </hints>
+    <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.util.stream.IntStream;
+
+public class Testklasse {
+
+    private final ByteArrayOutputStream ausgabe = new ByteArrayOutputStream();
+    private final PrintStream originalOut = System.out;
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        System.setOut(new PrintStream(ausgabe));
+        main = new Main();
+    }
+
+    @AfterEach
+    public void restoreStreams() {
+        System.setOut(originalOut);
+    }
+
+    @Test
+    public void testPrimzahlZaehlerMethodOutput() {
+        String erwartet = String.valueOf(java.util.stream.IntStream.rangeClosed(2, main.randomValue).filter(n -> java.util.stream.IntStream.rangeClosed(2, (int)Math.sqrt(n)).allMatch(i -> n % i != 0)).count());
+        main.primzahlZaehler();
+        String tatsaechlich = ausgabe.toString().trim();
+        System.setOut(originalOut);
+        System.out.println("==Main.java Output==========================");
+        System.out.println(tatsaechlich);
+        System.out.println("============================================");
+        assertEquals(erwartet, tatsaechlich);
+    }
+}]]></testklasse>
+    <templateklasse><![CDATA[import java.util.Random;
+    public class Main{
+    int randomValue = new java.util.Random().nextInt(1000);
+    public void primzahlZaehler(){
+        //todo
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[import java.util.Random;
+    public class Main{
+    int randomValue = new java.util.Random().nextInt(1000);
+    public void primzahlZaehler() {
+        int count = 0;
+        for (int n = 2; n <= randomValue; n++) {
+            boolean prim = true;
+            for (int i = 2; i < n; i++) {
+                if (n % i == 0) {
+                    prim = false;
+                    break;
+                }
+            }
+            if (prim) {
+                count++;
+            }
+        }
+        System.out.println(count);
+    }
+}]]></solutionklasse>
+  </exercise>
+ <exercise>
+    <title>String umkehren</title>
+    <description>in die Variable randomString wird ein zufälliger String gespeichert. Gib zuerst diesen String und dann den umgekehrten String aus.</description>
+    <hints>
+      <hint>
+        <text>Du kannst von hinten nach vorne über den String iterieren.</text>
+      </hint>
+      <hint>
+        <text>Verwende s.charAt(i) für das Zeichen an Position i.</text>
+      </hint>
+      <hint>
+        <text>Baue den neuen String mit += oder StringBuilder.</text>
+      </hint>
+    </hints>
+    <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
+public class Testklasse {
+
+    private final ByteArrayOutputStream ausgabe = new ByteArrayOutputStream();
+    private final PrintStream originalOut = System.out;
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        System.setOut(new PrintStream(ausgabe));
+        main = new Main();
+    }
+
+    @AfterEach
+    public void restoreStreams() {
+        System.setOut(originalOut);
+    }
+
+    @Test
+    public void testReverseStringMethodOutput() {
+        String erwartet = main.randomString+"\n"+String.valueOf(new StringBuilder(main.randomString).reverse().toString());
+        main.reverseString();
+        String tatsaechlich = ausgabe.toString().trim();
+        System.setOut(originalOut);
+        System.out.println("==Main.java Output==========================");
+        System.out.println(tatsaechlich);
+        System.out.println("============================================");
+        assertEquals(erwartet, tatsaechlich);
+    }
+}]]></testklasse>
+    <templateklasse><![CDATA[import java.util.Random;
+    public class Main{
+    String randomString = new java.util.Random().ints(5, 33, 127).collect(StringBuilder::new, StringBuilder::appendCodePoint, StringBuilder::append).toString();
+    public void reverseString(){
+        //todo
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[import java.util.Random;
+    public class Main{
+    String randomString = new java.util.Random().ints(5, 33, 127).collect(StringBuilder::new, StringBuilder::appendCodePoint, StringBuilder::append).toString();
+    public void reverseString() {
+        System.out.println(randomString);
+        String rev = "";
+        for (int i = randomString.length() - 1; i >= 0; i--) {
+            rev += randomString.charAt(i);
+        }
+        System.out.println(rev);
+    }
+}]]></solutionklasse>
+  </exercise>
+</exercises>

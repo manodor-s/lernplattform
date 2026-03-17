@@ -1,0 +1,252 @@
+<exercises lessonId="2">
+  <exercise>
+    <title>Summe und Durchschnitt berechnen</title>
+    <description>Lege vier int-Variablen a = 10, b = 20, c = 30 und d = 40 an. Berechne die Summe und den Durchschnitt (als int, ohne Nachkommastellen) und gib beide Werte aus.</description>
+    <hints>
+      <hint>
+        <text>int a = 10, b = 20, c = 30, d = 40;</text>
+      </hint>
+      <hint>
+        <text>Summe: a + b + c + d</text>
+      </hint>
+      <hint>
+        <text>Durchschnitt: (a + b + c + d) / 4</text>
+      </hint>
+    </hints>
+    <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
+public class Testklasse {
+
+    private final ByteArrayOutputStream ausgabe = new ByteArrayOutputStream();
+    private final PrintStream originalOut = System.out;
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        System.setOut(new PrintStream(ausgabe));
+        main = new Main();
+    }
+
+    @AfterEach
+    public void restoreStreams() {
+        System.setOut(originalOut);
+    }
+
+    @Test
+    public void testSummeDurchschnittMethodOutput() {
+        String erwartet = String.valueOf(main.a+main.b+main.c+main.d)+"\n"+String.valueOf((main.a+main.b+main.c+main.d)/4);
+        main.summeDurchschnitt();
+        String tatsaechlich = ausgabe.toString().trim();
+        System.setOut(originalOut);
+        System.out.println("==Main.java Output==========================");
+        System.out.println(tatsaechlich);
+        System.out.println("============================================");
+        assertEquals(erwartet, tatsaechlich);
+    }
+}]]></testklasse>
+    <templateklasse><![CDATA[public class Main{
+    //todo:variablen
+    public void summeDurchschnitt(){
+        //todo
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[public class Main{
+    int a = 10, b = 20, c = 30, d = 40;
+    public void summeDurchschnitt() {
+        int summe = a + b + c + d;
+        int durchschnitt = summe / 4;
+        System.out.println(summe);
+        System.out.println(durchschnitt);
+    }
+}]]></solutionklasse>
+  </exercise>
+  <exercise>
+    <title>Typumwandlung und Casting</title>
+    <description>Lege eine double-Variable x mit einem beliebigen nicht ganzzahligen Wert an. Wandle x in doubleZuInt in einen Integer um und gib ihn aus.</description>
+    <hints>
+      <hint>
+        <text>double x = 7.9;</text>
+      </hint>
+      <hint>
+        <text>int y = (int) x;</text>
+      </hint>
+    </hints>
+    <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
+public class Testklasse {
+
+    private final ByteArrayOutputStream ausgabe = new ByteArrayOutputStream();
+    private final PrintStream originalOut = System.out;
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        System.setOut(new PrintStream(ausgabe));
+        main = new Main();
+    }
+
+    @AfterEach
+    public void restoreStreams() {
+        System.setOut(originalOut);
+    }
+
+    @Test
+    public void testDoubleZuIntMethodOutput() {
+        String erwartet = String.valueOf((int)main.x);
+        main.doubleZuInt();
+        String tatsaechlich = ausgabe.toString().trim();
+        System.setOut(originalOut);
+        System.out.println("==Main.java Output==========================");
+        System.out.println(tatsaechlich);
+        System.out.println("============================================");
+        assertEquals(erwartet, tatsaechlich);
+    }
+}]]></testklasse>
+    <templateklasse><![CDATA[public class Main{
+    //todo:variablen
+    public void doubleZuInt(){
+        //todo
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[public class Main{
+    double x = 3.8;
+    public void doubleZuInt(){
+        System.out.println((int)x);
+    }
+}]]></solutionklasse>
+  </exercise>
+  <exercise>
+    <title>Escape-Sequenzen verwenden</title>
+    <description>Gib mit System.out.println() den Text Hallo "Java"\Welt! (mit Anführungszeichen und Backslash) in einer Zeile aus.</description>
+    <hints>
+      <hint>
+        <text>Benutze \" für Anführungszeichen und \\ für Backslash</text>
+      </hint>
+    </hints>
+    <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
+public class Testklasse {
+
+    private final ByteArrayOutputStream ausgabe = new ByteArrayOutputStream();
+    private final PrintStream originalOut = System.out;
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        System.setOut(new PrintStream(ausgabe));
+        main = new Main();
+    }
+
+    @AfterEach
+    public void restoreStreams() {
+        System.setOut(originalOut);
+    }
+
+    @Test
+    public void testhelloWorldMitEscapeMethodOutput() {
+        String erwartet = "Hallo \"Java\"\\Welt!";
+        main.helloworldMitEscape();
+        String tatsaechlich = ausgabe.toString().trim();
+        System.setOut(originalOut);
+        System.out.println("==Main.java Output==========================");
+        System.out.println(tatsaechlich);
+        System.out.println("============================================");
+        assertEquals(erwartet, tatsaechlich);
+    }
+}]]></testklasse>
+    <templateklasse><![CDATA[public class Main{
+    public void helloworldMitEscape(){
+        //todo
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[public class Main{
+    public void helloworldMitEscape(){
+        System.out.println("Hallo \"Java\"\\Welt!");
+    }
+}]]></solutionklasse>
+  </exercise>
+  <exercise>
+    <title>Kommazahl berechnen</title>
+    <description>Lege eine float-Variable kapital und eine float-Variable zinssatz mit sachgemäßen Werten an. Berechne das Gesamtkapital mit Zinsen nach einem Jahr und gib es aus.</description>
+    <hints>
+      <hint>
+        <text>float kapital = 10000f;</text>
+      </hint>
+      <hint>
+        <text>float zinssatz = 3.5f;</text>
+      </hint>
+      <hint>
+        <text>Berechnung: kapital * (1.0f + (zinssatz / 100.0f))</text>
+      </hint>
+    </hints>
+    <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
+public class Testklasse {
+
+    private final ByteArrayOutputStream ausgabe = new ByteArrayOutputStream();
+    private final PrintStream originalOut = System.out;
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        System.setOut(new PrintStream(ausgabe));
+        main = new Main();
+    }
+
+    @AfterEach
+    public void restoreStreams() {
+        System.setOut(originalOut);
+    }
+
+    @Test
+    public void testKapitalNachEinemJahrMethodOutput() {
+        String erwartet = String.valueOf(main.kapital * (1.0f + (main.zinssatz / 100.0f)));
+        main.kapitalNachEinemJahr();
+        String tatsaechlich = ausgabe.toString().trim();
+        System.setOut(originalOut);
+        System.out.println("==Main.java Output==========================");
+        System.out.println(tatsaechlich);
+        System.out.println("============================================");
+        assertEquals(erwartet, tatsaechlich);
+    }
+}]]></testklasse>
+<templateklasse><![CDATA[public class Main{
+    //todo:variablen
+    public void kapitalNachEinemJahr(){
+        //todo
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[public class Main{
+    float kapital = 10000f;
+    float zinssatz = 3.5f;
+    public void kapitalNachEinemJahr() {
+        float kapitalNachEinemJahr = kapital * (1.0f + (zinssatz / 100.0f));
+        System.out.println(kapitalNachEinemJahr);
+    }
+}]]></solutionklasse>
+  </exercise>
+</exercises>

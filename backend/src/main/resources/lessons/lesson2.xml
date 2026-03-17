@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lesson>
+
+    <meta>
+        <title>Lektion 2</title>
+        <ordinal>2</ordinal>
+        <description>Variablen im Speicher, primitive Datentypen, String</description>
+    </meta>
+
+    <section type="learning-goals">
+        <title>Lernziel der Lektion</title>
+        <content format="markdown">
+- Datentypen kennenlernen
+- Escape-Sequenzen für Sonderzeichen einsetzen
+- Typumwandlungen (implizit und explizit) anwenden
+        </content>
+    </section>
+
+    <section type="content">
+        <title>Primitive Datentypen</title>
+        <content format="markdown">
+Primitive Datentypen sind einfache Werte, die direkt im Speicher gespeichert werden.
+
+**Ganze Zahlen:**
+
+| Datentyp | Größe   | Wertebereich                                         |
+|----------|---------|-----------------------------------------------------|
+| `byte`   | 8 Bit   | -128 … 127                                          |
+| `short`  | 16 Bit  | -32.768 … 32.767                                    |
+| `int`    | 32 Bit  | -2.147.483.648 … 2.147.483.647                      |
+| `long`   | 64 Bit  | -9.223.372.036.854.775.808 … 9.223.372.036.854.775.807 |
+| `char`   | 16 Bit  | 0 … 65.535 (Unicode-Zeichen)                        |  
+
+
+
+**Kommazahlen:**
+
+| Datentyp | Größe   | Wertebereich                                         |
+|----------|---------|-----------------------------------------------------|
+| `float`  | 32 Bit  | 1,4·10⁻⁴⁵ … 3,4·10³⁸ (mit `f` am Ende)              |
+| `double` | 64 Bit  | 4,9·10⁻³²⁴ … 1,8·10³⁰⁸                              |
+
+
+
+Beispiel
+
+```java
+float kapital = 10000f;
+float zinssatz = 3.5f; // Punkt, kein Komma!
+float kapitalNachEinemJahr =
+        kapital * (1.0f + (zinssatz / 100.0f));
+```
+        </content>
+    </section>
+
+    <section type="content">
+        <title>Wahrheitswerte</title>
+        <content format="markdown">
+`boolean` speichert nur zwei Werte:
+- `true`
+- `false`
+
+```java
+boolean istFertig = true;
+boolean istGroesser = 5 > 3;
+```
+        </content>
+    </section>
+
+    <section type="content">
+        <title>Zeichen (char)</title>
+        <content format="markdown">
+Speichert ein einzelnes Zeichen (z. B. `'A'`, `'x'`, `'7'`, `'?'`, `' '`).
+
+Darstellung eines `char`:
+
+```java
+char c = 'A';
+char c2 = '\u0041'; // Unicode-Escape für 'A'
+char c3 = 65;       // Unicode-Codepunkt (entspricht 'A')
+```
+        </content>
+    </section>
+
+    <section type="content">
+        <title>Referenztypen</title>
+        <content format="markdown">
+Eine Variable speichert nicht den Wert selbst, sondern eine Adresse (Referenz) zu einem Objekt im Speicher.
+
+Dazu gehören:
+- Klassen (z. B. `String`, `Scanner`)
+- Objekte
+- Arrays
+- Enums
+- Interfaces
+- Records
+- Eigene Klassen
+        </content>
+    </section>
+
+    <section type="content">
+        <title>Strings</title>
+        <content format="markdown">
+- Eine Kette von Zeichen
+- Kein primitiver Datentyp, sondern eine Klasse
+- Besitzt eigene Methoden
+
+```java
+String text = "Hallo";
+
+int laenge = text.length();        // 5
+char erster = text.charAt(0);      // 'H'
+String gross = text.toUpperCase(); // HALLO
+String klein = text.toLowerCase(); // hallo
+boolean s = text.contains("alo");  // true
+
+String b = "allo";
+boolean gleich = text.equals(b);   // false
+```
+        </content>
+    </section>
+
+    <section type="content">
+        <title>String-Konkatenation</title>
+        <content format="markdown">
+Strings können mit `+` verbunden werden:
+
+```java
+String s = "Hallo";
+String t = "Welt!";
+
+System.out.println(s + " " + t); // Hallo Welt!
+```
+        </content>
+    </section>
+
+    <section type="content">
+        <title>Typumwandlung</title>
+        <content format="markdown">
+Manchmal müssen Werte von einem Datentyp in einen anderen umgewandelt werden. Das nennt man Typumwandlung (Casting).
+
+**Implizite Typumwandlung**
+
+```java
+int a = 5;
+double b = 2.5;
+
+double ergebnis = a + b; // 7.5
+```
+
+`int` wird automatisch zu `double`.
+
+**Merke:** Klein → Groß funktioniert automatisch.
+
+
+**Explizite Typumwandlung**
+
+```java
+double x = 9.7;
+int y = (int) x; // Ergebnis: 9
+```
+**Merke:** Groß → Klein muss manuell gecastet werden.
+        </content>
+    </section>
+
+    <section type="content">
+        <title>Escape-Sequenzen</title>
+        <content format="markdown">
+Escape-Sequenzen beginnen mit `\` und stellen Sonderzeichen dar.
+
+| Sequenz | Bedeutung |
+|-------|----------|
+| `\n` | Zeilenumbruch |
+| `\t` | Tabulator |
+| `\'` | Einfaches Anführungszeichen |
+| `\"` | Doppeltes Anführungszeichen |
+| `\\` | Backslash |
+
+Beispiel:
+
+```java
+System.out.println("Hallo\nWelt");
+```
+
+Ausgabe:
+```
+Hallo
+Welt
+```
+        </content>
+    </section>
+
+    <section type="content">
+        <title>Konstanten</title>
+        <content format="markdown">
+Mit `final` deklarierte Variablen sind unveränderlich. Beim Versuch den Wert zu ändern wird ein Fehler vom Compiler geworfen.
+
+```java
+final float PI = 3.1415f;
+```
+        </content>
+    </section>
+
+</lesson>

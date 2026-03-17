@@ -1,0 +1,443 @@
+<exercises lessonId="6">
+  <exercise>
+    <title>Wörter zählen</title>
+    <description>Schreibe eine Methode, die einen String als Parameter erhält und die Anzahl der Wörter im String zurückgibt. Teste die Methode mit verschiedenen Eingaben.</description>
+    <hints>
+      <hint>
+        <text>Wörter sind durch Leerzeichen getrennt.</text>
+      </hint>
+      <hint>
+        <text>Nutze die Methode split(" ") oder split("\\s+") für Strings.</text>
+      </hint>
+      <hint>
+        <text>Die Länge des resultierenden Arrays entspricht der Wortanzahl.</text>
+      </hint>
+    </hints>
+    <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
+
+public class Testklasse {
+
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        main = new Main();
+    }
+
+    @Test
+    public void testOneWord() {
+        assertEquals(1, main.countWords("EinWort"));
+    }
+
+    @Test
+    public void testTwoWords() {
+        assertEquals(2, main.countWords("Hallo Welt"));
+    }
+
+    @Test
+    public void testTwoWordsMitPadding() {
+        assertEquals(2, main.countWords(" Hallo Welt "));
+    }
+
+    @Test
+    public void testManyWordsWithSymbols() {
+        assertEquals(194, main.countWords("My name is Yoshikage Kira. I'm 33 years old. My house is in the northeast section of Morioh, where all the villas are, and I am not married. I work as an employee for the Kame Yu department stores, and I get home every day by 8 PM at the latest.51 I don't smoke, but I occasionally drink. I'm in bed by 11 PM, and make sure I get eight hours of sleep, no matter what. After having a glass of warm milk and doing about twenty minutes of stretches before going to bed, I usually have no problems sleeping until morning. Just like a baby, I wake up without any fatigue or stress in the morning. I was told there were no issues at my last check-up. I'm trying to explain that I'm a person who wishes to live a very quiet life. I take care not to trouble myself with any enemies, like winning and losing, that would cause me to lose sleep at night. That is how I deal with society, and I know that is what brings me happiness. Although, if I were to fight I wouldn't lose to anyone."));
+    }
+}]]></testklasse>
+    <templateklasse><![CDATA[public class Main{
+    public int countWords(String input){
+        //todo
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[public class Main{
+    public int countWords(String input) {
+        if (input == null || input.trim().isEmpty()) return 0;
+        return input.trim().split("\\s+").length;
+    }
+}]]></solutionklasse>
+  </exercise>
+  <exercise>
+    <title>Palindrome erkennen</title>
+    <description>Schreibe eine Methode, die einen String als Parameter erhält und prüft, ob der String ein Palindrom ist (vorwärts und rückwärts gleich). Gib "Palindrom" oder "Kein Palindrom" aus. Teste die Methode mit verschiedenen Eingaben.</description>
+    <hints>
+      <hint>
+        <text>Vergleiche die Zeichen von vorne und hinten mit einer Schleife.</text>
+      </hint>
+      <hint>
+        <text>Denk an lower- und uppercase.</text>
+      </hint>
+      <hint>
+        <text>Du kannst s.charAt(i) und s.charAt(s.length()-1-i) verwenden.</text>
+      </hint>
+      <hint>
+        <text>Beende die Prüfung, wenn ein Unterschied gefunden wird.</text>
+      </hint>
+    </hints>
+    <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
+
+public class Testklasse {
+
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        main = new Main();
+    }
+
+    @Test
+    public void testIstPalindromUngerade() {
+        assertEquals("Palindrom", main.istPalindrom("Reliefpfeiler"));
+    }
+
+    @Test
+    public void testIstPalindromGerade() {
+        assertEquals("Palindrom", main.istPalindrom("Anna"));
+    }
+
+    @Test
+    public void testIstKeinPalindrom() {
+        assertEquals("Kein Palindrom", main.istPalindrom("Hallo Welt"));
+    }
+
+    @Test
+    public void testIstLeer() {
+        assertEquals("Palindrom", main.istPalindrom(""));
+    }
+
+    @Test
+    public void testIstPalindromMitSymbolen() { 
+        assertEquals("Palindrom", main.istPalindrom("Aa$%g%$aA"));
+    }
+}]]></testklasse>
+    <templateklasse><![CDATA[public class Main{
+    public String istPalindrom(String input){
+        //todo
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[public class Main{
+    public String istPalindrom(String input) {
+        int n = input.length();
+        for (int i = 0; i < n / 2; i++) {
+            if (Character.toLowerCase(input.charAt(i)) != Character.toLowerCase(input.charAt(n - 1 - i))) {
+                return "Kein Palindrom";
+            }
+        }
+        return "Palindrom";
+    }
+}]]></solutionklasse>
+  </exercise>
+  <exercise>
+    <title>Häufigster Buchstabe</title>
+    <description>Lege die Methode haeufigstesZeichen so an, dass sie bei jedem gegebenen String den Character zurückgibt, der am Häufigsten darin vorkommt. Wenn mehrere Charactere gleichzeitig oft vorkommen soll der Character zurückgegeben werden, der beim von links durch den String iterieren zuerst vorkommt. Gib den char '\0' zurück, wenn der String leer ist.</description>
+    <hints>
+      <hint>
+        <text>Lege ein Array oder mehrere Variablen für die Zählung an.</text>
+      </hint>
+      <hint>
+        <text>Gehe mit einer Schleife durch den String und zähle die Vorkommen jedes Buchstabens.</text>
+      </hint>
+      <hint>
+        <text>Vergleiche am Ende die Zähler und gib den häufigsten Buchstaben aus.</text>
+      </hint>
+    </hints>
+    <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
+
+public class Testklasse {
+
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        main = new Main();
+    }
+
+    @Test
+    public void testEinHaeufigesZeichen() {
+        assertEquals('a', main.haeufigstesZeichen("Abrakadabra"));
+    }
+
+    @Test
+    public void testZweiHaeufigeZeichen() {
+        assertEquals('i', main.haeufigstesZeichen("Mississippi"));
+    }
+
+    @Test
+    public void testKeinHaeufigesZeichen() {
+        assertEquals('A', main.haeufigstesZeichen("Abcdefg"));
+    }
+
+    @Test
+    public void testIstLeer() {
+        assertEquals('\0', main.haeufigstesZeichen(""));
+    }
+
+    @Test
+    public void testIstPalindromMitSymbolen() { 
+        assertEquals('$', main.haeufigstesZeichen("Aa$%g%$$aA"));
+    }
+}]]></testklasse>
+    <templateklasse><![CDATA[public class Main{
+    public char haeufigstesZeichen(String input){
+        //todo
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[public class Main{
+    public char haeufigstesZeichen(String input) {
+        int[] counts = new int[256];
+        
+        for (int i = 0; i < input.length(); i++) {
+            counts[input.charAt(i)]++;
+        }
+        int maxCount = 0;
+        char result = '\0';
+        for (int i = 0; i < input.length(); i++) {
+            char c = input.charAt(i);
+            if (counts[c] > maxCount) {
+                maxCount = counts[c];
+                result = c;
+            }
+        }
+        return result;
+    }
+}]]></solutionklasse>
+  </exercise>
+  <exercise>
+    <title>Alle Permutationen eines Strings</title>
+    <description>Die folgende Aufgabe arbeitet mit einer Liste die Strings enthält. In diese Liste kann man mit .add(String) Einträge hinzufügen. Die Aufgabe ist nun, dass die Methode startPermute alle permutationen des input Strings in einer Liste zurückgibt.</description>
+    <hints>
+      <hint>
+        <text>Nutze Rekursion, um alle Permutationen zu erzeugen.</text>
+      </hint>
+      <hint>
+        <text>Baue die Permutationen Schritt für Schritt auf und gib sie aus, wenn alle Buchstaben verwendet wurden.</text>
+      </hint>
+      <hint>
+        <text>Du kannst eine Hilfsmethode mit zwei Parametern verwenden: den aktuellen String und die verbleibenden Buchstaben.</text>
+      </hint>
+    </hints>
+    <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
+import java.util.List;
+import java.util.Arrays;
+import java.util.Collections;
+
+public class Testklasse {
+
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        main = new Main();
+    }
+
+    @Test
+    public void testPermutationOhneDoppelteZeichen() {
+        List<String> permutations = main.startPermute("abc");
+        List<String> expected = Arrays.asList("abc", "acb", "bac", "bca", "cab", "cba");
+        Collections.sort(permutations);
+        Collections.sort(expected);
+        assertEquals(expected, permutations);
+    }
+
+        @Test
+    public void testPermutationMitEinzelnemZeichen() {
+        List<String> permutations = main.startPermute("x");
+        List<String> expected = Arrays.asList("x");
+        assertEquals(expected, permutations);
+    }
+
+    @Test
+    public void testPermutationLeer() {
+        List<String> permutations = main.startPermute("");
+        List<String> expected = Arrays.asList("");
+        assertEquals(expected, permutations);
+    }
+
+    @Test
+    public void testPermutationMitDoppeltenZeichen() {
+        Main main = new Main();
+        List<String> permutations = main.startPermute("aab");
+        List<String> expected = Arrays.asList("aab", "aab", "aba", "aba", "baa", "baa");
+        Collections.sort(permutations);
+        Collections.sort(expected);
+        assertEquals(expected, permutations);
+    }
+}]]></testklasse>
+    <templateklasse><![CDATA[import java.util.ArrayList;
+import java.util.List;
+public class Main{
+    public String startPermute(String input){
+        List<String> results = new ArrayList<>();
+        //todo
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[import java.util.ArrayList;
+import java.util.List;
+public class Main{
+    public List<String> startPermute(String input) {
+        List<String> results = new ArrayList<>();
+        permute("", input, results);
+        return results;
+    }
+    public void permute(String prefix, String str, List<String> results) {
+        if (str.length() == 0) {
+            results.add(prefix);
+        } else {
+            for (int i = 0; i < str.length(); i++) {
+                permute(prefix + str.charAt(i), str.substring(0, i) + str.substring(i + 1), results);
+            }
+        }
+    }
+
+}]]></solutionklasse>
+  </exercise>
+  <exercise>
+    <title>Eigene Methode: Flächeninhalt eines Dreiecks</title>
+    <description>
+      Schreibe eine Methode triangleArea, die die Seitenlängen a, b und c eines Dreiecks als Parameter erhält und den Flächeninhalt nach der Heron-Formel berechnet und zurückgibt.
+    </description>
+    <hints>
+      <hint>
+        <text>Die Heron-Formel lautet: Fläche = sqrt(s*(s-a)*(s-b)*(s-c)), wobei s = (a+b+c)/2.</text>
+      </hint>
+      <hint>
+        <text>Definiere eine Methode mit Rückgabewert double und drei double-Parametern.</text>
+      </hint>
+      <hint>
+        <text>Nutze Math.sqrt für die Wurzel.</text>
+      </hint>
+    </hints>
+    <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
+
+public class Testklasse {
+
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        main = new Main();
+    }
+
+    @Test
+    public void testTriangleGleichseitig() {
+        double area = main.triangleArea(3, 3, 3);
+        double expected = (Math.sqrt(3) / 4) * 3 * 3;
+        assertEquals(expected, area, 1e-9);
+    }
+
+    @Test
+    public void testTriangleRechtwinklig() {
+        double area = main.triangleArea(3, 4, 5);
+        double expected = 0.5 * 3 * 4;
+        assertEquals(expected, area, 1e-9);
+    }
+
+    @Test
+    public void testTriangleGleichschenklig() {
+        double area = main.triangleArea(5, 5, 8);
+        double s = (5 + 5 + 8) / 2.0;
+        double expected = Math.sqrt(s * (s - 5) * (s - 5) * (s - 8));
+        assertEquals(expected, area, 1e-9);
+    }
+
+    @Test
+    public void testTriangleUngueltig() {
+        double area = main.triangleArea(1, 2, 10);
+        assertTrue(Double.isNaN(area) || area == 0.0);
+    }
+
+    @Test
+    public void testTriangleMitNullerSeite() {
+        double area = main.triangleArea(0, 5, 7);
+        assertTrue(area == 0.0 || Double.isNaN(area));
+    }
+}]]></testklasse>
+    <templateklasse><![CDATA[public class Main{
+    public double triangleArea(double a, double b, double c) {
+        //todo
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[public class Main{
+    public double triangleArea(double a, double b, double c) {
+        double s = (a + b + c) / 2;
+        return Math.sqrt(s * (s - a) * (s - b) * (s - c));
+    }
+}]]></solutionklasse>
+  </exercise>
+  <exercise>
+    <title>Primzahl-Prüfung</title>
+    <description>Implementiere die Methode isPrime, die eine ganze Zahl entgegennimmt und prüft, ob sie eine Primzahl ist. Gib je nachdem true oder false zurück.</description>
+    <hints>
+      <hint>
+        <text>Eine Primzahl ist eine Zahl größer als 1, die nur durch 1 und sich selbst teilbar ist.</text>
+      </hint>
+      <hint>
+        <text>Prüfe mit einer Schleife, ob die Zahl durch eine Zahl zwischen 2 und n-1 teilbar ist.</text>
+      </hint>
+    </hints>
+    <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
+
+public class Testklasse {
+
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        main = new Main();
+    }
+
+    @Test
+    public void testPrimeMitPrimzahl() {
+        assertTrue(main.isPrime(2));
+        assertTrue(main.isPrime(3));
+        assertTrue(main.isPrime(5));
+        assertTrue(main.isPrime(7));
+        assertTrue(main.isPrime(13));
+        assertTrue(main.isPrime(7919));
+    }
+
+    @Test
+    public void testPrimeMitKeinerPrimzahl() {
+        assertFalse(main.isPrime(1));
+        assertFalse(main.isPrime(0));
+        assertFalse(main.isPrime(-7));
+        assertFalse(main.isPrime(4));
+        assertFalse(main.isPrime(9));
+        assertFalse(main.isPrime(100));
+    }
+
+    @Test
+    public void testPrimeMitGrenzwerten() {
+        assertFalse(main.isPrime(-1));
+        assertFalse(main.isPrime(Integer.MIN_VALUE));
+        assertTrue(main.isPrime(2));
+    }
+}]]></testklasse>
+    <templateklasse><![CDATA[public class Main{
+    public boolean isPrime(int n) {
+        //todo
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[public class Main{
+    public boolean isPrime(int n) {
+        if (n <= 1) return false;
+        for (int i = 2; i <= Math.sqrt(n); i++) {
+            if (n % i == 0) return false;
+        }
+        return true;
+    }
+}]]></solutionklasse>
+  </exercise>
+</exercises>

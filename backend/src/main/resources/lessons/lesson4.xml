@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lesson>
+
+    <meta>
+        <title>Lektion 4</title>
+        <ordinal>4</ordinal>
+        <description>for- und while-Schleifen in Java</description>
+    </meta>
+
+    <section type="learning-goals">
+        <title>Lernziele</title>
+        <content format="markdown">
+- Die Syntax von `for`- und `while`-Schleifen verstehen.
+- Wissen, wann welche Schleifenart geeignet ist.
+- Besondere Formen der `for`-Schleife kennen.
+        </content>
+    </section>
+
+    <section type="content">
+        <title>Einführung in Schleifen</title>
+        <content format="markdown">
+Eine Schleife wiederholt Anweisungen, solange eine Bedingung erfüllt ist.  
+Sie verhindert unnötige Wiederholungen im Code und macht Programme kürzer, übersichtlicher und wartbarer.
+
+Arten von Schleifen:
+- **for** – zählergesteuert  
+- **while** – kopfgesteuert  
+- **do-while** – fußgesteuert (mindestens ein Durchlauf)
+        </content>
+    </section>
+
+    <section type="content">
+        <title>for-Schleife</title>
+        <content format="markdown"><![CDATA[
+Die `for`-Schleife eignet sich, wenn die Anzahl der Durchläufe bekannt oder zählbar ist.
+
+**Grundform**
+```java
+for (Initialisierung; Bedingung; Schrittweite) {
+    // Anweisungen
+}
+```
+-   **Initialisierung**: wird einmal vor dem ersten Durchlauf ausgeführt
+-   **Bedingung**: wird vor jedem Durchlauf geprüft
+    -   `true` → Anweisungen werden ausgeführt
+    -   `false` → Schleife endet
+-   **Schrittweite**: wird nach jedem Durchlauf ausgeführt (z. B. `i++`)
+
+**Beispiel: Zahlen 1 bis 5 ausgeben**
+```java
+for (int i = 1; i <= 5; i++) {
+    System.out.println(i);
+}
+```
+    Ausgabe:
+    1
+    2
+    3
+    4
+    5
+]]></content>
+    </section>
+
+    <section type="content">
+        <title>Kurzschreibweisen für Schrittweiten</title>
+        <content format="markdown">
+| Ausdruck  | Bedeutung  | Langform  |
+|------------|----------------------|----------------|
+| `i++`  | Erhöhe um 1  | `i = i + 1`  |
+| `i--`  | Verringere um 1  | `i = i - 1`  |
+| `i += n`  | Erhöhe um n  | `i = i + n`  |
+| `i -= n`  | Verringere um n  | `i = i - n`  |
+| `i *= n`  | Multipliziere mit n  | `i = i * n`  |
+| `i /= n`  | Dividiere durch n  | `i = i / n`  |
+| `i %= n`  | Modulo mit n  | `i = i % n`  |
+        </content>
+    </section>
+
+    <section type="content">
+        <title>while-Schleife</title>
+        <content format="markdown"><![CDATA[
+Die `while`-Schleife eignet sich, wenn nicht klar ist, wie oft etwas wiederholt werden muss.
+
+**Grundform**
+```java
+while (Bedingung) {
+   // Anweisungen
+}
+```
+**Beispiel: Eingabe wiederholen, bis eine positive Zahl eingegeben wurde**
+```java
+int zahl = -1;
+
+while (zahl <= 0) {
+System.out.print("Bitte eine positive Zahl eingeben: ");
+    zahl = scanner.nextInt();
+}
+```
+
+**Warum hier eine `while`-Schleife?**
+-   Die Anzahl der Wiederholungen ist unbekannt.  
+-   Der Nutzer kann beliebig oft falsche Werte eingeben.
+]]></content>
+    </section>
+
+    <section type="content">
+        <title>Welche Schleife soll man verwenden?</title>
+        <content format="markdown">
+**for-Schleife**
+
+-   Wird verwendet, wenn die Anzahl der Durchläufe bekannt oder zählbar ist.
+-   Typisch: von 1 bis n zählen, Arrays durchlaufen lassen
+
+**while-Schleife**
+
+-   Wird verwendet, wenn die Anzahl der Durchläufe nicht vorhersehbar ist.
+-   Typisch: Eingaben prüfen, warten bis eine Bedingung erfüllt ist.
+        </content>
+    </section>
+
+    <section type="content">
+        <title>Jede for-Schleife kann als while dargestellt werden</title>
+        <content format="markdown"><![CDATA[
+Die `for`-Schleife ist im Grunde nur eine kompakte Schreibweise einer `while`-Schleife.
+
+**Mit `for`**:
+```java
+for (int i = 1; i <= 5; i++) {
+    System.out.println(i);
+}
+```
+
+**Mit `while`**:
+```java
+int i = 1;              // Initialisierung
+
+while (i <= 5) {        // Bedingung
+    System.out.println(i);
+    i++;                // Schrittweite
+}
+```
+]]></content>
+    </section>
+
+    <section type="content">
+        <title>Besondere Formen der for-Schleife</title>
+        <content format="markdown"><![CDATA[
+**Erweiterte `for-each`-Schleife (erst für später wichtig)**
+
+Ideal zum Durchlaufen von Arrays oder Listen, ohne Indexverwaltung.
+
+**Syntax**
+```java
+for (Datentyp element : datenstruktur) {
+    // Anweisungen
+}
+```
+
+**Beispiel**
+```java
+int[] zahlen = {1, 2, 3, 4, 5};
+
+for (int zahl : zahlen) {
+    System.out.println("Zahl: " + zahl);
+}
+```
+]]></content>
+    </section>
+
+</lesson>

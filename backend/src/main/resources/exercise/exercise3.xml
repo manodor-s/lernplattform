@@ -1,0 +1,196 @@
+<exercises lessonId="3">
+  <exercise>
+    <title>Volljährigkeit prüfen</title>
+    <description>Lege eine int-Variable alter mit einem beliebigen Wert an. Gib "volljährig" aus, wenn alter mindestens 18 ist, sonst "nicht volljährig".</description>
+    <hints>
+      <hint>
+        <text>if (alter &gt;= 18) { ... } else { ... }</text>
+      </hint>
+    </hints>
+    <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
+public class Testklasse {
+
+    private final ByteArrayOutputStream ausgabe = new ByteArrayOutputStream();
+    private final PrintStream originalOut = System.out;
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        System.setOut(new PrintStream(ausgabe));
+        main = new Main();
+    }
+
+    @AfterEach
+    public void restoreStreams() {
+        System.setOut(originalOut);
+    }
+
+    @Test
+    public void testPruefeAlterMethodOutput() {
+        String erwartet;
+        if(main.alter < 18)erwartet = "nicht volljährig";
+        else erwartet = "volljährig";
+        main.pruefeAlter();
+        String tatsaechlich = ausgabe.toString().trim();
+        System.setOut(originalOut);
+        System.out.println("==Main.java Output==========================");
+        System.out.println(tatsaechlich);
+        System.out.println("============================================");
+        assertEquals(erwartet, tatsaechlich);
+    }
+}]]></testklasse>
+    <templateklasse><![CDATA[public class Main{
+    //todo:variablen
+    public void pruefeAlter(){
+        //todo
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[public class Main{
+    int alter = 15;
+    public void pruefeAlter() {
+        if (alter >= 18) {
+            System.out.println("volljährig");
+        } else {
+            System.out.println("nicht volljährig");
+        }
+    }
+}]]></solutionklasse>
+  </exercise>
+  <exercise>
+    <title>Maximum zweier Zahlen</title>
+    <description>Lege zwei int-Variablen a und b mit beliebigen ungleichen Werten an. Evaluiere die größere Zahl und gib sie aus.</description>
+    <hints>
+      <hint>
+        <text>if (a &gt; b) { ... } else { ... }</text>
+      </hint>
+      <hint>
+        <text>Oder: int max = (a &gt; b) ? a : b;</text>
+      </hint>
+    </hints>
+    <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
+public class Testklasse {
+
+    private final ByteArrayOutputStream ausgabe = new ByteArrayOutputStream();
+    private final PrintStream originalOut = System.out;
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        System.setOut(new PrintStream(ausgabe));
+        main = new Main();
+    }
+
+    @AfterEach
+    public void restoreStreams() {
+        System.setOut(originalOut);
+    }
+
+    @Test
+    public void testMaximumMethodOutput() {
+        String erwartet = String.valueOf((main.a > main.b) ? main.a : main.b);
+        main.maximum();
+        String tatsaechlich = ausgabe.toString().trim();
+        System.setOut(originalOut);
+        System.out.println("==Main.java Output==========================");
+        System.out.println(tatsaechlich);
+        System.out.println("============================================");
+        assertEquals(erwartet, tatsaechlich);
+    }
+}]]></testklasse>
+    <templateklasse><![CDATA[public class Main{
+    //todo:variablen
+    public void maximum(){
+        //todo
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[public class Main{
+    int a = 3;
+    int b = 7;
+    public void maximum() {
+        System.out.println((a > b) ? a : b);
+    }
+}]]></solutionklasse>
+  </exercise>
+  <exercise>
+    <title>Logische Operatoren anwenden</title>
+    <description>Den boolean Werten a und b wird hier zufällig true oder fals zugeordnet. Gib das Ergebnis von a &amp;&amp; b, a || b und !a aus (jeweils in einer neuen Zeile).</description>
+    <hints>
+      <hint>
+        <text>System.out.println(a &amp;&amp; b);</text>
+      </hint>
+      <hint>
+        <text>System.out.println(a || b);</text>
+      </hint>
+      <hint>
+        <text>System.out.println(!a);</text>
+      </hint>
+    </hints>
+    <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
+public class Testklasse {
+
+    private final ByteArrayOutputStream ausgabe = new ByteArrayOutputStream();
+    private final PrintStream originalOut = System.out;
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        System.setOut(new PrintStream(ausgabe));
+        main = new Main();
+    }
+
+    @AfterEach
+    public void restoreStreams() {
+        System.setOut(originalOut);
+    }
+
+    @Test
+    public void testLogischeOperatorenMethodOutput() {
+        String erwartet = String.valueOf(main.a && main.b)+"\n"+String.valueOf(main.a || main.b)+"\n"+String.valueOf(!main.a);
+        main.logischeOperatoren();
+        String tatsaechlich = ausgabe.toString().trim();
+        System.setOut(originalOut);
+        System.out.println("==Main.java Output==========================");
+        System.out.println(tatsaechlich);
+        System.out.println("============================================");
+        assertEquals(erwartet, tatsaechlich);
+    }
+}]]></testklasse>
+    <templateklasse><![CDATA[import java.util.Random;
+    public class Main{
+    boolean a = new Random().nextBoolean(), b = new Random().nextBoolean();
+    public void logischeOperatoren(){
+        //todo
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[import java.util.Random;
+    public class Main{
+    boolean a = new Random().nextBoolean(), b = new Random().nextBoolean();
+    public void logischeOperatoren() {
+        System.out.println(a && b);
+        System.out.println(a || b);
+        System.out.println(!a);
+    }
+}]]></solutionklasse>
+  </exercise>
+</exercises>

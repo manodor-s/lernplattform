@@ -1,0 +1,247 @@
+<exercises lessonId="1">
+  <exercise>
+    <title>Hallo-Welt Programm</title>
+    <description>Verändere die hallowelt Methode so, dass sie "Hallo Welt" ausgibt</description>
+    <hints>
+      <hint>
+        <text>Achte auf Groß- und Kleinschreibung</text>
+      </hint>
+      <hint>
+        <text>Vergiss das Semikolon (;) am Ende eines Ausdrucks nicht</text>
+      </hint>
+      <hint>
+        <text>Mit System.out.println() werden Werte auf der Konsole angezeigt</text>
+      </hint>
+    </hints>
+    <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
+public class Testklasse {
+
+    private final ByteArrayOutputStream ausgabe = new ByteArrayOutputStream();
+    private final PrintStream originalOut = System.out;
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        System.setOut(new PrintStream(ausgabe));
+        main = new Main();
+    }
+
+    @AfterEach
+    public void restoreStreams() {
+        System.setOut(originalOut);
+    }
+
+    @Test
+    public void testHalloWeltMethodOutput() {
+        String erwartet = "Hallo Welt";
+        main.hallowelt();
+        String tatsaechlich = ausgabe.toString().trim();
+        System.setOut(originalOut);
+        System.out.println("==Main.java Output==========================");
+        System.out.println(tatsaechlich);
+        System.out.println("============================================");
+        assertEquals(erwartet, tatsaechlich);
+    }
+}]]></testklasse>
+    <templateklasse><![CDATA[public class Main{
+    public void hallowelt(){
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[public class Main{
+    public void hallowelt(){
+        System.out.println("Hallo Welt");
+    }
+}]]></solutionklasse>
+  </exercise>
+  <exercise>
+    <title>Rechne eine Zahl aus</title>
+    <description>Lasse die multipliziere Methode das Ergebnis der Multiplikation der Zahlen 14 und 4 auf der Konsole ausgeben</description>
+    <hints>
+      <hint>
+        <text>Multiplikation erfolgt mit *</text>
+      </hint>
+      <hint>
+        <text>Du kannst die Berechnung direkt in System.out.println(); schreiben</text>
+      </hint>
+    </hints>
+    <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
+public class Testklasse {
+
+    private final ByteArrayOutputStream ausgabe = new ByteArrayOutputStream();
+    private final PrintStream originalOut = System.out;
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        System.setOut(new PrintStream(ausgabe));
+        main = new Main();
+    }
+
+    @AfterEach
+    public void restoreStreams() {
+        System.setOut(originalOut);
+    }
+
+    @Test
+    public void testMultipliziereMethodOutput() {
+        String erwartet = "56";
+        main.multipliziere();
+        String tatsaechlich = ausgabe.toString().trim();
+        System.setOut(originalOut);
+        System.out.println("==Main.java Output==========================");
+        System.out.println(tatsaechlich);
+        System.out.println("============================================");
+        assertEquals(erwartet, tatsaechlich);
+    }
+}]]></testklasse>
+    <templateklasse><![CDATA[public class Main{
+    public void multipliziere(){
+        //todo
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[public class Main{
+    public void multipliziere(){
+        System.out.println(14*4);
+    }
+}]]></solutionklasse> 
+  </exercise>
+  <exercise>
+    <title>Variable anlegen</title>
+    <description>Lege in der Methode deklarationUndZuweisung eine Variable x an, weise ihr den Wert 5 zu und gib sie aus.</description>
+    <hints>
+      <hint>
+        <text>Verwende: int x = 5;</text>
+      </hint>
+      <hint>
+        <text>Gib x mit System.out.println(x) aus.</text>
+      </hint>
+    </hints>
+    <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
+public class Testklasse {
+
+    private final ByteArrayOutputStream ausgabe = new ByteArrayOutputStream();
+    private final PrintStream originalOut = System.out;
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        System.setOut(new PrintStream(ausgabe));
+        main = new Main();
+    }
+
+    @AfterEach
+    public void restoreStreams() {
+        System.setOut(originalOut);
+    }
+
+    @Test
+    public void testDeklarationUndZuweisungMethodOutput() {
+        String erwartet = "5";
+        main.deklarationUndZuweisung();
+        String tatsaechlich = ausgabe.toString().trim();
+        System.setOut(originalOut);
+        System.out.println("==Main.java Output==========================");
+        System.out.println(tatsaechlich);
+        System.out.println("============================================");
+        assertEquals(erwartet, tatsaechlich);
+    }
+}]]></testklasse>
+    <templateklasse><![CDATA[public class Main{
+    public void deklarationUndZuweisung(){
+        //todo
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[public class Main{
+    public void deklarationUndZuweisung(){
+        int x = 5;
+        System.out.println(x);
+    }
+}]]></solutionklasse>
+  </exercise>
+  <exercise>
+    <title>Summe zweier variablen</title>
+    <description>Deklariere zwei Integer Variablen a und b vor der Methode add und gib in der add Methode ihre Summe aus.</description>
+    <hints>
+      <hint>
+        <text>Addition erfolgt mit +.</text>
+      </hint>
+      <hint>
+        <text>Nutze System.out.println(a + b);</text>
+      </hint>
+    </hints>
+        <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
+public class Testklasse {
+
+    private final ByteArrayOutputStream ausgabe = new ByteArrayOutputStream();
+    private final PrintStream originalOut = System.out;
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        System.setOut(new PrintStream(ausgabe));
+        main = new Main();
+    }
+
+    @AfterEach
+    public void restoreStreams() {
+        System.setOut(originalOut);
+    }
+
+    @Test
+    public void testAddMethodOutput() {
+        String erwartet = String.valueOf(main.a + main.b);
+        main.add();
+        String tatsaechlich = ausgabe.toString().trim();
+        System.setOut(originalOut);
+        System.out.println("==Main.java Output==========================");
+        System.out.println(tatsaechlich);
+        System.out.println("============================================");
+        assertEquals(erwartet, tatsaechlich);
+    }
+}]]></testklasse>
+    <templateklasse><![CDATA[public class Main{
+    //todo: variablen
+    public void add(){
+        //todo
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[public class Main{
+    int a = 5;
+    int b = 3;
+    public void add(){
+        System.out.println(a+b);
+    }
+}]]></solutionklasse>
+  </exercise>
+</exercises>
+
+
+  

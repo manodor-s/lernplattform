@@ -1,0 +1,427 @@
+<exercises lessonId="5">
+  <exercise>
+    <title>Gerade Zahlen ausgeben</title>
+    <description>Gib alle geraden Zahlen von 2 bis 20 jeweils in einer neuen Zeile aus.</description>
+    <hints>
+      <hint>
+        <text>Verwende eine for-Schleife von 2 bis 20.</text>
+      </hint>
+      <hint>
+        <text>Prüfe mit i % 2 == 0, ob die Zahl gerade ist.</text>
+      </hint>
+      <hint>
+        <text>Gib die Zahl mit System.out.println(i) aus.</text>
+      </hint>
+    </hints>
+    <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
+public class Testklasse {
+
+    private final ByteArrayOutputStream ausgabe = new ByteArrayOutputStream();
+    private final PrintStream originalOut = System.out;
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        System.setOut(new PrintStream(ausgabe));
+        main = new Main();
+    }
+
+    @AfterEach
+    public void restoreStreams() {
+        System.setOut(originalOut);
+    }
+
+    @Test
+    public void testGeradeZahlenMethodOutput() {
+        String erwartet = "2\n4\n6\n8\n10\n12\n14\n16\n18\n20";
+        main.geradeZahlen();
+        String tatsaechlich = ausgabe.toString().trim();
+        System.setOut(originalOut);
+        System.out.println("==Main.java Output==========================");
+        System.out.println(tatsaechlich);
+        System.out.println("============================================");
+        assertEquals(erwartet, tatsaechlich);
+    }
+}]]></testklasse>
+    <templateklasse><![CDATA[public class Main{
+    public void geradeZahlen(){
+        //todo
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[public class Main{
+    public void geradeZahlen() {
+        for (int i = 2; i <= 20; i++) {
+            if (i % 2 == 0) {
+                System.out.println(i);
+            }
+        }
+    }
+}]]></solutionklasse>
+  </exercise>
+  <exercise>
+    <title>Produkt aller ungeraden Zahlen im Array</title>
+    <description>Berechne das Produkt aller ungeraden Zahlen im Array randomArray und gib es aus.</description>
+    <hints>
+      <hint>
+        <text>Lege eine Variable prod an und setze sie auf 1.</text>
+      </hint>
+      <hint>
+        <text>Gehe mit einer Schleife durch das Array und prüfe, ob arr[i] % 2 != 0.</text>
+      </hint>
+      <hint>
+        <text>Multipliziere prod mit jedem ungeraden Wert.</text>
+      </hint>
+      <hint>
+        <text>Gib am Ende prod aus.</text>
+      </hint>
+    </hints>
+    <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
+public class Testklasse {
+
+    private final ByteArrayOutputStream ausgabe = new ByteArrayOutputStream();
+    private final PrintStream originalOut = System.out;
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        main = new Main();
+        System.out.println(main.randomArray);
+        System.setOut(new PrintStream(ausgabe));
+    }
+
+    @AfterEach
+    public void restoreStreams() {
+        System.setOut(originalOut);
+    }
+
+    @Test
+    public void testProduktUngeraderZahlenMethodOutput() {
+        String erwartet = String.valueOf(java.util.Arrays.stream(main.randomArray).filter(n -> n % 2 != 0).reduce(1, (a, b) -> a * b));
+        main.produktUngeraderZahlen();
+        String tatsaechlich = ausgabe.toString().trim();
+        System.setOut(originalOut);
+        System.out.println("==Main.java Output==========================");
+        System.out.println(tatsaechlich);
+        System.out.println("============================================");
+        assertEquals(erwartet, tatsaechlich);
+    }
+}]]></testklasse>
+    <templateklasse><![CDATA[import java.util.Random;
+    public class Main{
+    int[] randomArray = new java.util.Random().ints(10, 1, 101).toArray();
+    public void produktUngeraderZahlen(){
+        //todo
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[import java.util.Random;
+    public class Main{
+    int[] randomArray = new java.util.Random().ints(10, 1, 101).toArray();
+    public void produktUngeraderZahlen() {
+        int prod = 1;
+        for (int i = 0; i < randomArray.length; i++) {
+            if (randomArray[i] % 2 != 0) {
+                prod *= randomArray[i];
+            }
+        }
+        System.out.println(prod);
+    }
+}]]></solutionklasse>
+  </exercise>
+  <exercise>
+    <title>Größtes Element im Array finden</title>
+    <description>Finde das größte Element im Array randomArray und gib es aus.</description>
+    <hints>
+      <hint>
+        <text>Lege eine Variable max an und setze sie auf das erste Element.</text>
+      </hint>
+      <hint>
+        <text>Vergleiche in einer Schleife jedes Element mit max.</text>
+      </hint>
+      <hint>
+        <text>Wenn ein Element größer ist, setze max auf dieses Element.</text>
+      </hint>
+    </hints>
+    <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
+public class Testklasse {
+
+    private final ByteArrayOutputStream ausgabe = new ByteArrayOutputStream();
+    private final PrintStream originalOut = System.out;
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        main = new Main();
+        System.out.println(main.randomArray);
+        System.setOut(new PrintStream(ausgabe));
+    }
+
+    @AfterEach
+    public void restoreStreams() {
+        System.setOut(originalOut);
+    }
+
+    @Test
+    public void testArrayMaxMethodOutput() {
+        String erwartet = String.valueOf(java.util.Arrays.stream(main.randomArray).max().orElse(Integer.MIN_VALUE));
+        main.arrayMax();
+        String tatsaechlich = ausgabe.toString().trim();
+        System.setOut(originalOut);
+        System.out.println("==Main.java Output==========================");
+        System.out.println(tatsaechlich);
+        System.out.println("============================================");
+        assertEquals(erwartet, tatsaechlich);
+    }
+}]]></testklasse>
+    <templateklasse><![CDATA[import java.util.Random;
+    public class Main{
+    int[] randomArray = new java.util.Random().ints(10, 1, 101).toArray();
+    public void arrayMax(){
+        //todo
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[import java.util.Random;
+    public class Main{
+    int[] randomArray = new java.util.Random().ints(10, 1, 101).toArray();
+    public void arrayMax() {
+        int max = randomArray[0];
+        for (int i = 1; i < randomArray.length; i++) {
+            if (randomArray[i] > max) {
+                max = randomArray[i];
+            }
+        }
+        System.out.println(max);
+    }
+}]]></solutionklasse>
+  </exercise>
+  <exercise>
+    <title>Häufigstes Element im Array finden</title>
+    <description>
+      Das Array randomArray hat 100 Einträge.
+      Finde das Element, das am häufigsten im randomArray vorkommt, und gib dieses Element sowie die Anzahl der Vorkommen aus.
+      Beispielausgabe: "2 kommt 4-mal vor"
+    </description>
+    <hints>
+      <hint>
+        <text>Du kannst für jedes Element zählen, wie oft es im Array vorkommt.</text>
+      </hint>
+      <hint>
+        <text>Lege zwei Variablen an: maxCount für die höchste Anzahl und frequent für das häufigste Element.</text>
+      </hint>
+      <hint>
+        <text>Verwende verschachtelte Schleifen: Die äußere Schleife geht jedes Element durch, die innere zählt die Vorkommen.</text>
+      </hint>
+      <hint>
+        <text>Wenn ein Element öfter vorkommt als maxCount, aktualisiere frequent und maxCount.</text>
+      </hint>
+      <hint>
+        <text>Gib am Ende das Ergebnis im Format &quot;Zahl kommt x-mal vor&quot; aus.</text>
+      </hint>
+    </hints>
+    <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
+public class Testklasse {
+
+    private final ByteArrayOutputStream ausgabe = new ByteArrayOutputStream();
+    private final PrintStream originalOut = System.out;
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        main = new Main();
+        System.out.println(main.randomArray);
+        System.setOut(new PrintStream(ausgabe));
+    }
+
+    @AfterEach
+    public void restoreStreams() {
+        System.setOut(originalOut);
+    }
+
+    @Test
+    public void testHaeufigsteZahlInArray() {
+        String erwartet = java.util.Arrays.stream(main.randomArray).boxed().collect(java.util.stream.Collectors.groupingBy(i -> i, java.util.stream.Collectors.counting())).entrySet().stream().max(java.util.Map.Entry.comparingByValue()).map(e -> e.getKey() + " kommt " + e.getValue() + "-mal vor").orElse("Array ist leer");
+        main.haeufigstesElement();
+        String tatsaechlich = ausgabe.toString().trim();
+        System.setOut(originalOut);
+        System.out.println("==Main.java Output==========================");
+        System.out.println(tatsaechlich);
+        System.out.println("============================================");
+        assertEquals(erwartet, tatsaechlich);
+    }
+}]]></testklasse>
+    <templateklasse><![CDATA[import java.util.Random;
+    public class Main{
+    int[] randomArray = new java.util.Random().ints(100, 1, 101).toArray();
+    public void haeufigstesElement(){
+        //todo
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[import java.util.Random;
+    public class Main{
+    int[] randomArray = new java.util.Random().ints(100, 1, 101).toArray();
+    public void haeufigstesElement() {
+        int frequent = randomArray[0];
+        int maxCount = 0;
+        for (int i = 0; i < randomArray.length; i++) {
+            int count = 0;
+            for (int j = 0; j < randomArray.length; j++) {
+                if (randomArray[j] == randomArray[i]) {
+                    count++;
+                }
+            }
+            if (count > maxCount) {
+                maxCount = count;
+                frequent = randomArray[i];
+            }
+        }
+        System.out.println(frequent + " kommt " + maxCount + "-mal vor");
+    }
+}]]></solutionklasse>
+  </exercise>
+  <exercise>
+    <title>Anagramme erkennen mit do-while</title>
+    <description>
+      Hier werden als Preview auf die nächste Lektion Variablen im Methodenaufruf übergeben.
+      Prüfe mit einer do-while-Schleife, ob die übergebenen Werte Anagramme sind (also die gleichen Buchstaben in beliebiger Reihenfolge enthalten, Groß-/Kleinschreibung ignorieren). Verwende keine Sortierung!
+      Gib "Anagramm" aus, wenn sie Anagramme sind, sonst "Kein Anagramm".
+    </description>
+    <hints>
+      <hint>
+        <text>Wandle beide Strings in Kleinbuchstaben um.</text>
+      </hint>
+      <hint>
+        <text>Lege zwei Arrays an, die für jeden Buchstaben die Häufigkeit speichern.</text>
+      </hint>
+      <hint>
+        <text>Gehe mit einer do-while-Schleife durch beide Strings und zähle die Buchstaben.</text>
+      </hint>
+      <hint>
+        <text>Vergleiche am Ende die beiden Zähler-Arrays.</text>
+      </hint>
+    </hints>
+    <testklasse><![CDATA[import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
+public class Testklasse {
+
+    private final ByteArrayOutputStream ausgabe = new ByteArrayOutputStream();
+    private final PrintStream originalOut = System.out;
+    private Main main;
+
+    @BeforeEach
+    public void setUpStreams() {
+        System.setOut(new PrintStream(ausgabe));
+        main = new Main();
+    }
+
+    @AfterEach
+    public void restoreStreams() {
+        System.setOut(originalOut);
+    }
+
+    @Test
+    public void testIstAnagramm() {
+        String erwartet = "Anagramm";
+        main.istAnagramm("Listen","Silent");
+        String tatsaechlich = ausgabe.toString().trim();
+        System.setOut(originalOut);
+        System.out.println("==Main.java Output==========================");
+        System.out.println(tatsaechlich);
+        System.out.println("============================================");
+        assertEquals(erwartet, tatsaechlich);
+    }
+
+    @Test
+    public void testIstNichtAnagrammAberGleichLang(){
+        String erwartet = "Kein Anagramm";
+        main.istAnagramm("Hallo","Boris");
+        String tatsaechlich = ausgabe.toString().trim();
+        System.setOut(originalOut);
+        System.out.println("==Main.java Output==========================");
+        System.out.println(tatsaechlich);
+        System.out.println("============================================");
+        assertEquals(erwartet, tatsaechlich);
+    }
+
+    @Test
+    public void testIstNichtAnagrammUndUngleichLang(){
+        String erwartet = "Kein Anagramm";
+        main.istAnagramm("Hallo","Malloc");
+        String tatsaechlich = ausgabe.toString().trim();
+        System.setOut(originalOut);
+        System.out.println("==Main.java Output==========================");
+        System.out.println(tatsaechlich);
+        System.out.println("============================================");
+        assertEquals(erwartet, tatsaechlich);
+    }
+}]]></testklasse>
+    <templateklasse><![CDATA[public class Main{
+    public istAnagramm(String string1, String string2){
+        //todo
+    }
+}]]></templateklasse>
+    <solutionklasse><![CDATA[public class Main{
+    public void istAnagramm(String string1,String string2) {
+        String s1 = string1.toLowerCase();
+        String s2 = string2.toLowerCase();
+        if (s1.length() != s2.length()) {
+            System.out.println("Kein Anagramm");
+            return;
+        }
+        int[] count1 = new int[26];
+        int[] count2 = new int[26];
+        int i = 0;
+        do {
+            count1[s1.charAt(i) - 'a']++;
+            count2[s2.charAt(i) - 'a']++;
+            i++;
+        } while (i < s1.length());
+        boolean isAnagram = true;
+        i = 0;
+        do {
+            if (count1[i] != count2[i]) {
+                isAnagram = false;
+            }
+            i++;
+        } while (isAnagram && i < 26);
+        if (isAnagram) {
+            System.out.println("Anagramm");
+        } else {
+            System.out.println("Kein Anagramm");
+        }
+    }
+}]]></solutionklasse>
+  </exercise>
+</exercises>

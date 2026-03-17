@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lesson>
+
+    <meta>
+        <title>Lektion 1</title>
+        <ordinal>1</ordinal>
+        <description>Einführung in Java</description>
+    </meta>
+
+    <section type="learning-goals">
+        <title>Lernziele</title>
+        <content format="markdown">
+- EVA-Prinzip verstehen
+- Erstes Java-Programm schreiben
+- Kommentare verwenden
+- Ausdrücke und Operatoren verstehen
+- Variablen nutzen und Werte zuweisen
+        </content>
+    </section>
+
+    <section type="content">
+        <title>Grundbegriffe der Programmierung</title>
+        <content format="markdown">
+**Programmieren**   
+Ein Computer kann nichts „von selbst“. Er macht nur genau das, was wir ihm Schritt für Schritt sagen. Programmieren bedeutet: Dem Computer klare Anweisungen geben, damit er Aufgaben für uns erledigt.
+
+**Programmiersprache**  
+Eine Sprache für Computer, mit der man Anweisungen formuliert. Sie funktioniert ähnlich wie eine menschliche Sprache, hat aber sehr strenge Regeln (Syntax).
+
+Beispiele:
+- **Java**: weit verbreitet, objektorientiert, läuft auf vielen Plattformen
+- **Python**: sehr einsteigerfreundlich, oft in Datenanalyse und KI
+- **JavaScript**: die Sprache des Webs
+- **C++**: schnell und leistungsstark, oft in Spielen oder Systemsoftware
+- **Kotlin**: moderne Sprache für Android Apps   
+Jede Sprache hat ihre Stärken, aber das Grundprinzip ist immer gleich:  
+Du schreibst Code, der vom Computer ausgeführt wird.
+
+
+**IDE (Integrated Development Environment)**   
+Ist eine Software, die dir beim Programmieren hilft. Sie ist wie ein Werkzeugkasten für Entwickler.
+
+Typische Funktionen einer IDE:
+- Code‑Editor (mit Farben, Autovervollständigung, Fehlerhinweisen)
+- Debugger (zum Fehlerfinden)
+- Projektverwaltung
+- Build‑Tools
+- Integration mit Git
+
+Beispiele:
+- IntelliJ IDEA (sehr beliebt für Java)
+- Eclipse
+- Visual Studio Code (leichtgewichtig, viele Erweiterungen)  
+
+Ohne IDE könnte man auch programmieren, aber es wäre viel mühsamer.
+        </content>
+    </section>
+
+    <section type="content">
+        <title>EVA-Prinzip</title>
+        <content format="markdown">
+Beschreibt den grundlegenden Ablauf, nach dem jedes Computerprogramm arbeitet   
+**Eingabe → Verarbeitung → Ausgabe**
+
+**Eingabe**: Daten werden aufgenommen (z.B. Tastatur, Mausklicks, Dateien)  
+**Verarbeitung**: Eingabedaten werden berechnet, gefiltert oder verändert.    
+ **Ausgabe**: Ergebnis wird zurückgegeben (z.B. Text, Dateien, akustische Signale, Netzwerkantworten)  
+
+**Einfaches Beispiel**:
+- **Eingabe:** Zahl 5
+- **Verarbeitung:** 5 * 2
+- **Ausgabe:** 10
+
+</content>
+    </section>
+
+    <section type="content">
+        <title>Ablauf eines Java-Programms</title>
+        <content format="markdown">
+**1. Quellcode schreiben**  
+Du schreibst deinen Programmtext in einer Datei mit der Endung `.java`. Der Quellcode enthält die Anweisungen, die der Computer später ausführen soll.
+
+**2. Übersetzen (Kompilieren)**  
+Der Java-Compiler nimmt deinen Quellcode und prüft ihn auf Fehler. Anschließend übersetzt er den Code in Bytecode. 
+
+**3. Ausführen**  
+Die Java Virtual Machine (JVM) startet und liest den Bytecode.  
+
+**Vorteil:**    
+Du kannst das gleiche Java-Programm auf verschiedenen Betriebssystemen ausführen, ohne den Code zu ändern.
+        </content>
+    </section>
+
+     <section type="content">
+        <title>Aufbau eines Java-Programms</title>
+        <content format="markdown">
+- Jede Datei enthält mind. eine Klasse
+- Mind. eine Klasse enthält eine main‐Methode
+- Dateiname = Klassenname + .java
+
+**Beispiel:**
+```java
+public class Beispiel{ 
+   public static void main(String[] args) { 
+      System.out.println("Hallo Welt");
+   }
+}
+```
+
+**Erklärung Zeile für Zeile:**
+- `public class Beispiel{`  
+  → Das ist der Start einer Klasse. In Java muss jedes Programm in einer Klasse stehen.  
+  `public` bedeutet, dass die Klasse von überall benutzt werden kann.  
+  `Beispiel` ist der Name der Klasse (muss genauso heißen wie die Datei: `Beispiel.java`).
+
+- `public static void main(String[] args) {`  
+  → Das ist die sogenannte **main-Methode**.  
+  Sie ist der Startpunkt jedes Java-Programms, hier beginnt das Programm beim Ausführen.   
+  Ohne `main` startet das Programm nicht. Java weiß nicht, was es tun soll. 
+
+- `System.out.println("Hallo Welt");`  
+  → Gibt den Text Hallo Welt auf der Konsole aus.  
+</content>
+    </section>
+
+    <section type="content">
+        <title>Kommentare in Java</title>
+        <content format="markdown">
+Kommentare werden vom Compiler ignoriert und dienen als Anmerkungen bzw. Erklärungen 
+```java
+// Einzeiliger Kommentar
+
+/* Mehrzeiliger  
+ Kommentar */
+
+/**   
+* JavaDoc-Kommentar 
+* schreibt man direkt über Klassen oder Methoden, um zu erklären, was sie machen.
+* Beim Verwenden der Klasse oder Methode erscheint dieser Kommentar später automatisch als Hilfetext in der Entwicklungsumgebung.
+*/
+```
+</content>
+    </section>
+
+    <section type="content">
+        <title>Ausgaben</title>
+        <content format="markdown">
+Befehl in Java, mit dem du Text auf der Konsole ausgeben kannst:  
+`System.out.println()` gibt den Text aus und macht danach eine neue Zeile   
+`System.out.print()` Gibt Text ohne Zeilenumbruch aus
+</content>
+    </section>
+
+    <section type="content">
+        <title>Variablen und Zuweisungen</title>
+        <content format="markdown">
+**Was ist  eine Variable?**  
+Eine Variable ist ein benannter Speicherplatz im Computer.
+
+Man kann sich eine Variable vorstellen wie:
+- eine **Kiste**
+- mit einem **Namen**
+- in der ein **Wert** liegt
+
+Beispiel:
+```java
+int alter = 20;
+```
+- `int` → Welche Art von Wert? (ganze Zahl)
+- `alter` → Name der Kiste
+- `20` → Inhalt der Kiste
+
+
+**Deklaration vs. Zuweisung**:
+- Deklaration: Anlegen einer Variable mit einem bestimmten Typ
+- Zuweisung: Einen Wert in die Variable speichern
+
+```java
+int  x; // Deklaration
+x = 5; // Zuweisung
+
+int  y = 3; // Deklaration + Zuweisung
+```
+</content>
+    </section>
+
+    <section type="content">
+        <title> Rechnen in Java</title>
+        <content format="markdown">
+- Addition: `14 + 4 -> 18`
+- Subtraktion: `14 - 4 -> 10`
+- Multiplikation: `14 * 4 -> 56`
+- Ganzzahlige Division: `14 / 4 -> 3`
+- Reellwertige Division: `14.0 / 4.0 -> 3.5`
+- Modulo: `14 % 4 -> 2`
+</content>
+    </section>
+
+    <section type="content">
+        <title>Konventionen für Variablennamen</title>
+        <content format="markdown">
+- Variablennamen sollen sprechende Namen haben, die den Zweck der Variable klar machen.
+- Variablennamen beginnen immer mit einem Kleinbuchstaben.  
+- Mehrteilige Namen verwenden Camel Case:
+  * Das erste Wort klein, jedes weitere Wort beginnt mit einem Großbuchstaben z.B. int numberOfTracks;
+  * Variablennamen dürfen nicht mit Zahlen beginnen z.B. int 2a; //ungültig
+- Keine Umlaute in Namen verwenden
+</content>
+    </section>
+
+</lesson>

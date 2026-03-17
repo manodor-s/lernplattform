@@ -1,0 +1,27 @@
+{"properties": [
+  {
+    "name": "judge0.api.auth.token",
+    "type": "java.lang.String",
+    "description": "Der Judge0 Token für die Autorisierung zur Ausführung von Code"
+  },
+  {
+    "name": "judge0.api.endpoint",
+    "type": "java.lang.String",
+    "description": "Die Domain unter der die Judge0 Instanz erreichbar ist"
+  },
+  {
+    "name": "judge0.api.auth.user",
+    "type": "java.lang.String",
+    "description": "Der Token um sich bei Judge0 als berechtigter Nutzer zu authentifizieren"
+  },
+  {
+    "name": "judge0.api.language_id",
+    "type": "java.lang.String",
+    "description": "Die language Id für multifile Programs. Sollte auf 89 bleiben"
+  },
+  {
+    "name": "judge0.local.data_dir",
+    "type": "java.lang.String",
+    "description": "Der Ordner in den die Klassenfiles temporär abgelegt werden, bevor sie gezippt und encoded werden"
+  }
+]}

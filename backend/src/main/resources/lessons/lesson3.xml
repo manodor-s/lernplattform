@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lesson>
+
+    <meta>
+        <title>Lektion 3</title>
+        <ordinal>3</ordinal>
+        <description>Eingabe mit Scanner, if/else, Vergleichsoperatoren und logische Operatoren</description>
+    </meta>
+
+    <section type="learning-goals">
+        <title>Lernziele</title>
+        <content format="markdown">
+- Scanner anwenden können
+- Bedingte Anweisungen (`if`, `else if`, `else`, ternärer Operator) verstehen
+- Vergleichsoperatoren und logische Operatoren einsetzen
+- Block-Scope in Java verstehen
+        </content>
+    </section>
+
+    <section type="content">
+        <title>Scanner</title>
+        <content format="markdown">
+- **Standardoutput**: Ausgabe auf die Konsole (z. B. `System.out.println()`)
+- **Standardinput**: Eingabe über die Tastatur (z.B. über `System.in`, `Scanner`)
+
+Der `Scanner` liest Eingaben von der Tastatur und blockiert das Programm, bis Daten eingegeben werden.
+
+Beispiel
+```java
+import java.util.Scanner;
+
+Scanner scanner = new Scanner(System.in);
+String eingabe = scanner.nextLine();
+
+System.out.println("Hallo " + eingabe);
+```
+        </content>
+    </section>
+
+    <section type="content">
+        <title>Scanner-Methoden</title>
+        <content format="markdown">
+Diese Methoden blockieren den Programmfluss, bis Eingaben erfolgen. Wenn man keinen String auslesen will, sondern andere Datentypen, verwendet man diese Methoden:
+
+
+| Scanner-Methode | Beschreibung |
+|-----------------|--------------|
+| `nextInt()` | liest einen Integer |
+| `nextByte()` | liest einen Byte |
+| `nextShort()` | liest einen Short |
+| `nextLong()` | liest einen Long |
+| `nextFloat()` | liest einen Float |
+| `nextDouble()` | liest einen Double |
+| `nextBoolean()` | liest einen boolean |
+| `nextLine()` | liest eine ganze Zeile |  
+
+**Hinweis**
+- `nextInt()`, `nextDouble()` usw. stoppen beim nächsten Whitespace (z. B. Leerzeichen oder Zeilenumbruch).  
+- `nextLine()` liest die komplette Zeile, inklusive Leerzeichen, bis zum nächsten Zeilenumbruch.
+
+
+        </content>
+    </section>
+
+    <section type="content">
+        <title>Kommazahlen einlesen mit Scanner</title>
+        <content format="markdown">
+-   Eingabe von Kommazahlen hängt von der Locale ab: in manchen Umgebungen wird ein Punkt (`3.4`) erwartet, in anderen ein Komma (`3,4`).
+-   Man kann die JVM‑Locale setzen, z. B. `Locale.setDefault(Locale.US);`, damit `Scanner.nextDouble()` Punkt‑Notation verwendet.
+```java
+import java.util.Locale;
+import java.util.Scanner;
+
+Locale.setDefault(Locale.US);
+Scanner s = new Scanner(System.in);
+double d = s.nextDouble();
+```
+        </content>
+    </section>
+
+    <section type="content">
+        <title>Scanner schließen</title>
+        <content format="markdown"><![CDATA[
+`scanner.close()` gibt Ressourcen frei und schließt `System.in`.
+
+-> Scanner auf `System.in` nur **am Programmende** schließen.]]>
+</content>
+    </section>
+
+    <section type="content">
+        <title>Bedingte Anweisungen (if / else)</title>
+        <content format="markdown"><![CDATA[
+**Grundform**
+```java
+if (bedingung) {
+    // true
+} else if (andereBedingung) {
+    // anderer Fall
+} else {
+    // Standardfall
+}
+```
+-   `else` ist optional; Bedingungen werden zu `true` oder `false` ausgewertet und steuern, welcher Block ausgeführt wird.
+
+Beispiel:
+
+```java
+if (alter >= 18) {
+    System.out.println("Bestellung möglich");
+} else {
+    System.out.println("Nicht volljährig");
+}
+```]]>
+</content>
+    </section>
+
+    <section type="content">
+        <title>Blöcke und Scope</title>
+        <content format="markdown">
+- Ein Block beginnt mit `{` und endet mit `}`.
+- Variablen sind nur innerhalb ihres Blocks sichtbar.
+- Blöcke können verschachtelt werden; gleiche Variablennamen in unterschiedlichen Blöcken sind getrennt und verursachen keine direkte Kollision.
+
+```java
+{
+    int a = 5;
+}
+// a ist hier nicht mehr sichtbar
+```
+        </content>
+    </section>
+
+    <section type="content">
+        <title>Vergleichsoperatoren</title>
+        <content format="markdown"><![CDATA[
+- Prüfen, ob zwei Werte in einer bestimmten Beziehung zueinander stehen — z. B. gleich, größer, kleiner ...
+- Sie sind ein zentraler Bestandteil von Bedingungen in `if`, `while`, `for`, ...
+- Vergleichsoperatoren geben immer einen `boolean` zurück   
+
+&nbsp;  
+**Numerische Vergleiche**
+
+| Operator | Bedeutung |
+|---------|-----------|
+| `==` | gleich |
+| `!=` | ungleich |
+| `<` | kleiner |
+| `>` | größer |
+| `<=` | kleiner oder gleich |
+| `>=` | größer oder gleich |  
+&nbsp;  
+**String Vergleich**
+- Strings dürfen **nicht** mit `==` verglichen werden, das prüft nur, ob beide Variablen auf dasselbe Objekt zeigen. 
+- Stattdessen `equals()` für Gleichheit und `compareTo()` für lexikographische Reihenfolge verwenden.
+    
+**Beispiel**
+
+```java
+if (ersterString.equals(zweiterString)) {
+  System.out.println("Beide Strings sind gleich.");
+} else if (ersterString.compareTo(zweiterString) < 0) {
+  System.out.println("Erster String kommt vorher.");
+}
+```
+]]>
+        </content>
+    </section>
+
+    <section type="content">
+        <title>Logische Operatoren</title>
+        <content format="markdown"><![CDATA[
+UND `&&`, ODER `||`, NICHT `!`   
+
+- `&&` und `||` können zwei Bedingungen verknüpfen. 
+ - `&&` -> beide Bedingungen müssen erfüllt sein, damit true zurückgegeben wird
+ - `||` -> mind. eines der beiden Bedingungen muss erfüllt sein
+- `!` kehrt Bedingungen um
+    
+**Beispiele**
+```java
+if ((a == b) && (c < d)) { ... }
+if ((a == b) || (c < d)) { ... }
+if (!(a == b)) {...}
+if (!((a == b) && (c < d))) {...}
+```]]>
+</content>
+    </section>
+
+    <section type="content">
+        <title>Ternärer Operator</title>
+        <content format="markdown"><![CDATA[
+Kurzform für einfache `if-else`-Zuweisungen:
+```java
+//Syntax
+Ergebnis = (Bedingung) ? WertWennTrue : WertWennFalse;
+
+//Beispiel
+int max = (x > y) ? x : y;
+
+// selber Code mit normalen if-else
+int max;
+
+if (x > y) {
+    max = x;
+} else {
+    max = y;
+}
+```
+]]>
+</content>
+    </section>
+
+    <section type="content">
+        <title>Don’t Repeat Yourself (DRY)‑Prinzip</title>
+        <content format="markdown"><![CDATA[
+-   Mehrfach verwendeter Code führt zu Fehlern bei Änderungen. 
+- Das DRY‑Prinzip empfiehlt, mehrfach verwendeten gleichen Code zu vermeiden.
+    
+
+**Schlechtes Beispiel**
+```java
+int alter = 22;
+boolean student = true;
+
+if (alter < 25 && student == true) {
+    System.out.println("Du bekommst 20% Rabatt.");
+}
+
+if (alter < 25 && student == true && alter >= 18) {
+    System.out.println("Du bekommst zusätzlich einen Bonusgutschein.");
+}
+
+if (alter < 25 && student == true && alter >= 18 && alter <= 23) {
+    System.out.println("Du bekommst sogar ein kostenloses Getränk.");
+}
+```
+
+**Probleme:**
+-   Die Bedingung `alter < 25 && student == true` wird **dreimal wiederholt**.
+-   Wenn sich die Regel ändert (z. B. Rabatt nur bis 24), musst du **alle Stellen** ändern → Fehleranfällig.  
+-   Der Code ist schwer zu lesen.
+
+Bessere Ansatz:
+```java
+int alter = 22;
+boolean student = true;
+
+boolean istJungerStudent = (alter < 25 && student);
+boolean volljaehrig = (alter >= 18);
+
+if (istJungerStudent) {
+    System.out.println("Du bekommst 20% Rabatt.");
+
+    if (volljaehrig) {
+        System.out.println("Du bekommst zusätzlich einen Bonusgutschein.");
+
+        if (alter <= 23) {
+            System.out.println("Du bekommst sogar ein kostenloses Getränk.");
+        }
+    }
+}
+```
+(Das Zwischenspeichern der Bedingung reduziert doppelte Änderungen).
+]]>
+</content>
+    </section>
+
+</lesson>
